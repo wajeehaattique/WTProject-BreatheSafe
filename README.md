@@ -1,2 +1,2 @@
-# WebTechnologies-Project
-This is our Web Technologies project.
+# WTProject-SubSentix
+This is our Web Technologies project SubSentix.
