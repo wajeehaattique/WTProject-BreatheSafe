@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import AdviceCard from "@/components/AdviceCard";
 import AirCards from "@/components/AirCards";
 import ForecastChart from "@/components/ForecastChart";
+import SearchForm from "@/components/SearchForm";
 import { fetchAir } from "@/lib/api";
 
 // Fixed search for now. The search form will replace it.
@@ -21,6 +22,7 @@ export default function Home() {
   return (
     <main>
       <h1>Is the air safe for you today?</h1>
+      <SearchForm />
 
       {data && (
         <>
