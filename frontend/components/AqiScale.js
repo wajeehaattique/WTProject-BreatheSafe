@@ -22,9 +22,6 @@ const PARTS = [
   { name: "Hazardous", range: "301+", end: 500, color: styles.hazardous },
 ];
 
-// Screen readers can't see the colours, so they get the scale as text.
-const DESCRIPTION = PARTS.map((part) => `${part.range} ${part.name}`).join(", ");
-
 // Finds how far along the bar an AQI is, from 0 to 100 percent.
 // It only places the marker. The backend decides the category.
 function getPosition(aqi) {
@@ -39,17 +36,16 @@ function getPosition(aqi) {
 }
 
 // A coloured bar with one equal part for each AQI category,
-// and a marker for the current AQI.
+// a marker for the current AQI, and a text label for each part.
 export default function AqiScale({ aqi }) {
   const isMissing = aqi === null || aqi === undefined;
-  const label = `AQI scale: ${DESCRIPTION}.`;
 
   return (
     <div className="card">
       <div
         className={styles.scale}
         role="img"
-        aria-label={isMissing ? label : `${label} Current AQI: ${aqi}.`}
+        aria-label={isMissing ? "AQI scale" : `AQI scale, current AQI: ${aqi}`}
       >
         <div className={styles.bar}>
           {PARTS.map((part) => (
@@ -66,6 +62,16 @@ export default function AqiScale({ aqi }) {
           />
         )}
       </div>
+      <ul className={styles.labels}>
+        {PARTS.map((part) => (
+          <li key={part.name} className={styles.label}>
+            <span className={`${styles.dot} ${part.color}`} />
+            <span>
+              <strong>{part.range}</strong> {part.name}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
