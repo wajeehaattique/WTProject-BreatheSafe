@@ -13,7 +13,7 @@ BreatheSafe tells a person whether the air is safe for **them** and for **what t
 | Part | Owner | Files |
 |---|---|---|
 | 1. Search and choices | Wajeeha | `frontend/components/SearchForm.js`, plus the base project (`app/`, `lib/`) |
-| 2. Answer and air quality cards | Kainnat | `frontend/components/AdviceCard.js`, `frontend/components/AirCards.js` |
+| 2. Answer and air quality cards | Kainat | `frontend/components/AdviceCard.js`, `frontend/components/AirCards.js` |
 | 3. 24-hour forecast and backend | Hussain (backend) | `frontend/components/ForecastChart.js`, `backend/` |
 
 Change only your own files. If you need a change in someone else's, ask on their Trello card.

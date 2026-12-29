@@ -35,7 +35,7 @@ Some weather apps show air quality, and some give general health tips. BreatheSa
 | Part | Owner |
 |---|---|
 | 1. Search and choices | Wajeeha |
-| 2. Answer and air quality cards | Kainnat |
+| 2. Answer and air quality cards | Kainat |
 | 3. 24-hour forecast and best time, plus the backend | Hussain (backend) |
 
 ## How it works

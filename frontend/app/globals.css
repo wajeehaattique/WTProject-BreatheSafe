@@ -50,6 +50,9 @@ main {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--accent);
   font-size: 1.25rem;
   font-weight: 700;
@@ -119,6 +122,25 @@ main {
   cursor: pointer;
 }
 
+.popular-cities {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.search-form .city-button {
+  width: auto;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 400;
+}
+
+.search-form .city-button:hover {
+  border-color: var(--accent);
+}
+
 .search-form :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -136,12 +158,74 @@ main {
   color: var(--avoid);
 }
 
+.error p {
+  margin: 0 0 12px;
+}
+
+.error button {
+  min-height: 44px;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--avoid);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.error button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .badge {
   display: inline-block;
-  margin-left: 8px;
   padding: 2px 10px;
   border: 1px solid var(--careful);
   border-radius: 999px;
   color: var(--careful);
   font-size: 0.875rem;
+}
+
+.loading-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.loading-cards .card {
+  min-height: 120px;
+  margin: 0;
+}
+
+.loading-cards .loading-large {
+  grid-column: 1 / -1;
+  min-height: 180px;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 600px) {
+  .loading-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Some people get dizzy from movement and turn it off on their device. */
+@media (prefers-reduced-motion: reduce) {
+  .loading-cards {
+    animation: none;
+  }
+}
+
+/* These get focus from the code after a search, so they need no outline. */
+.result,
+.error {
+  scroll-margin-top: 16px;
+  outline: none;
 }
