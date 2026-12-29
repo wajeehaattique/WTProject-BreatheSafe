@@ -219,3 +219,10 @@ main {
     animation: none;
   }
 }
+
+/* These get focus from the code after a search, so they need no outline. */
+.result,
+.error {
+  scroll-margin-top: 16px;
+  outline: none;
+}

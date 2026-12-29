@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AdviceCard from "@/components/AdviceCard";
 import AirCards from "@/components/AirCards";
 import ForecastChart from "@/components/ForecastChart";
@@ -16,6 +16,17 @@ export default function Home() {
   const [error, setError] = useState("");
   // Kept so "Try again" can repeat the same search.
   const [lastSearch, setLastSearch] = useState(null);
+
+  // Points to the result or the error, whichever is on the page.
+  const outcome = useRef(null);
+
+  // Take the user to the outcome when a search finishes.
+  useEffect(() => {
+    if (result || error) {
+      outcome.current.focus({ preventScroll: true });
+      outcome.current.scrollIntoView();
+    }
+  }, [result, error]);
 
   async function handleSearch(search) {
     const { city, person, activity } = search;
@@ -49,7 +60,7 @@ export default function Home() {
       {loading && <LoadingCards />}
 
       {error && (
-        <div className="error">
+        <div className="error" ref={outcome} tabIndex={-1}>
           <p role="alert">{error}</p>
           <button type="button" onClick={() => handleSearch(lastSearch)}>
             Try again
@@ -58,7 +69,12 @@ export default function Home() {
       )}
 
       {result && (
-        <>
+        <section
+          className="result"
+          ref={outcome}
+          tabIndex={-1}
+          aria-label="Result"
+        >
           {result.data.source === "sample" && (
             <span className="badge">Sample data</span>
           )}
@@ -72,7 +88,7 @@ export default function Home() {
             forecast={result.data.forecast}
             bestTime={result.data.best_time}
           />
-        </>
+        </section>
       )}
     </main>
   );
