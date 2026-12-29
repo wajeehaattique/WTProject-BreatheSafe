@@ -1,0 +1,34 @@
+.best {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Chart.js needs a parent with a fixed height to resize correctly. */
+.chart {
+  position: relative;
+  height: 260px;
+}
+
+.details {
+  margin-top: 16px;
+}
+
+.details summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.table {
+  width: 100%;
+  max-width: 360px;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
