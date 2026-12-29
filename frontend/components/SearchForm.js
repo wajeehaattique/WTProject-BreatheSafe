@@ -1,5 +1,9 @@
 "use client";
 
+import { useRef } from "react";
+
+const POPULAR_CITIES = ["Lahore", "Karachi", "Islamabad", "Peshawar", "Quetta"];
+
 const PERSONS = [
   { value: "adult", label: "Adult" },
   { value: "child", label: "Child" },
@@ -33,6 +37,8 @@ function Dropdown({ label, name, options }) {
 }
 
 export default function SearchForm({ onSearch, loading }) {
+  const cityInput = useRef(null);
+
   function handleSubmit(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -45,9 +51,29 @@ export default function SearchForm({ onSearch, loading }) {
 
   return (
     <form className="search-form" onSubmit={handleSubmit}>
+      <div className="popular-cities" role="group" aria-label="Popular cities">
+        <span className="muted">Popular cities:</span>
+        {/* type="button" fills the box without sending the form. */}
+        {POPULAR_CITIES.map((city) => (
+          <button
+            key={city}
+            type="button"
+            className="city-button"
+            onClick={() => (cityInput.current.value = city)}
+          >
+            {city}
+          </button>
+        ))}
+      </div>
       <label>
         City
-        <input name="city" type="text" placeholder="e.g. Lahore" required />
+        <input
+          ref={cityInput}
+          name="city"
+          type="text"
+          placeholder="e.g. Lahore"
+          required
+        />
       </label>
       <Dropdown label="Who is it for?" name="person" options={PERSONS} />
       <Dropdown label="Activity" name="activity" options={ACTIVITIES} />
