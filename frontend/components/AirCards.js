@@ -53,6 +53,14 @@ export default function AirCards({ current }) {
         the air is. A higher number means more pollution and a higher health
         risk.
       </Explain>
+      <Explain question="What is PM2.5?">
+        PM2.5 means very small particles in the air, 2.5 micrometres wide or
+        less. They are too small to see and can go deep into the lungs.
+      </Explain>
+      <Explain question="What is PM10?">
+        PM10 means particles in the air that are 10 micrometres wide or less,
+        such as dust. They are small enough to breathe in.
+      </Explain>
     </section>
   );
 }
