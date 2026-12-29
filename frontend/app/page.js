@@ -6,6 +6,7 @@ import AirCards from "@/components/AirCards";
 import ForecastChart from "@/components/ForecastChart";
 import SearchForm from "@/components/SearchForm";
 import { fetchAir } from "@/lib/api";
+import { saveLastCity } from "@/lib/lastCity";
 
 export default function Home() {
   // The answer, plus the person and activity it was made for.
@@ -21,6 +22,7 @@ export default function Home() {
     try {
       const data = await fetchAir(city, person, activity);
       setResult({ data, person, activity });
+      saveLastCity(city);
     } catch (err) {
       setError(err.message);
     } finally {

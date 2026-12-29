@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { loadLastCity } from "@/lib/lastCity";
 
 const POPULAR_CITIES = ["Lahore", "Karachi", "Islamabad", "Peshawar", "Quetta"];
 
@@ -38,6 +39,13 @@ function Dropdown({ label, name, options }) {
 
 export default function SearchForm({ onSearch, loading }) {
   const cityInput = useRef(null);
+
+  // Fill in the last city when the page opens, unless the user already typed.
+  useEffect(() => {
+    if (!cityInput.current.value) {
+      cityInput.current.value = loadLastCity();
+    }
+  }, []);
 
   function handleSubmit(event) {
     event.preventDefault();
