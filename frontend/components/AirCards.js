@@ -1,14 +1,34 @@
-// Placeholder. Kainnat builds the real cards.
-export default function AirCards({ current }) {
+import styles from "./AirCards.module.css";
+
+// Micrograms per cubic metre, the unit for PM2.5 and PM10.
+const UNIT = "µg/m³";
+
+// One small card with a label, a large value and a short note under it.
+function AirCard({ label, value, note }) {
+  // Only null and undefined count as missing, so 0 still shows as 0.
+  const isMissing = value === null || value === undefined;
+
   return (
-    <section className="card">
+    <div className={`card ${styles.airCard}`}>
+      <h3 className={styles.label}>{label}</h3>
+      <p className={styles.value}>{isMissing ? "No data" : value}</p>
+      {!isMissing && <p className={styles.note}>{note}</p>}
+    </div>
+  );
+}
+
+// Shows the air quality values that the backend sends.
+export default function AirCards({ current }) {
+  const { aqi, category, pm2_5, pm10 } = current ?? {};
+
+  return (
+    <section>
       <h2>Air quality now</h2>
-      <p>
-        AQI {current.aqi} ({current.category})
-      </p>
-      <p className="muted">
-        PM2.5: {current.pm2_5}, PM10: {current.pm10}
-      </p>
+      <div className={styles.grid}>
+        <AirCard label="AQI" value={aqi} note={category} />
+        <AirCard label="PM2.5" value={pm2_5} note={UNIT} />
+        <AirCard label="PM10" value={pm10} note={UNIT} />
+      </div>
     </section>
   );
 }

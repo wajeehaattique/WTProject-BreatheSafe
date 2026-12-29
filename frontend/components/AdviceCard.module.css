@@ -1,0 +1,43 @@
+.advice {
+  --level-color: var(--border);
+  border-color: var(--level-color);
+  border-left-width: 8px;
+}
+
+.safe {
+  --level-color: var(--safe);
+}
+
+.careful {
+  --level-color: var(--careful);
+}
+
+.avoid {
+  --level-color: var(--avoid);
+}
+
+.advice .title {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.level {
+  color: var(--level-color);
+  text-transform: uppercase;
+}
+
+.message {
+  margin: 8px 0 0;
+  font-size: 1.125rem;
+}
+
+.details {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
