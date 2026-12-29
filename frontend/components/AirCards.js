@@ -1,3 +1,4 @@
+import AqiScale from "./AqiScale";
 import styles from "./AirCards.module.css";
 
 // Micrograms per cubic metre, the unit for PM2.5 and PM10.
@@ -35,6 +36,7 @@ export default function AirCards({ current }) {
         <AirCard label="PM2.5" value={toOneDecimal(pm2_5)} note={UNIT} />
         <AirCard label="PM10" value={toOneDecimal(pm10)} note={UNIT} />
       </div>
+      <AqiScale />
     </section>
   );
 }

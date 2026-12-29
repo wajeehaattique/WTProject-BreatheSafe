@@ -1,0 +1,36 @@
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.part {
+  flex: 1;
+}
+
+/* The same colour order as the official US AQI, softened for the dark page. */
+.good {
+  background: var(--safe);
+}
+
+.moderate {
+  background: #facc15;
+}
+
+.sensitive {
+  background: var(--careful);
+}
+
+.unhealthy {
+  background: var(--avoid);
+}
+
+.veryUnhealthy {
+  background: #c084fc;
+}
+
+.hazardous {
+  background: #b5546f;
+}
