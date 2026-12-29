@@ -27,3 +27,11 @@
   margin: 4px 0 0;
   color: var(--muted);
 }
+
+/* On phones, stack the cards so long values and categories stay readable. */
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
