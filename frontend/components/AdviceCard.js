@@ -1,12 +1,13 @@
-// Placeholder. Kainnat builds the real card.
-export default function AdviceCard({ data, person, activity }) {
+import styles from "./AdviceCard.module.css";
+
+// Shows the answer that the backend sends. It doesn't work out any advice.
+export default function AdviceCard({ data }) {
+  const { title, message } = data.advice;
+
   return (
-    <section className="card">
-      <h2>{data.advice.title}</h2>
-      <p>{data.advice.message}</p>
-      <p className="muted">
-        For: {person}, activity: {activity}
-      </p>
+    <section className={`card ${styles.advice}`}>
+      <h2 className={styles.title}>{title}</h2>
+      <p className={styles.message}>{message}</p>
     </section>
   );
 }

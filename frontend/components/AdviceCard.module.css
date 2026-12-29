@@ -1,0 +1,9 @@
+.advice .title {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.message {
+  margin: 8px 0 0;
+  font-size: 1.125rem;
+}
