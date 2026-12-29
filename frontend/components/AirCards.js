@@ -5,24 +5,29 @@ const UNIT = "µg/m³";
 
 // One small card with a label, a large value and a short note under it.
 function AirCard({ label, value, note }) {
+  // Only null and undefined count as missing, so 0 still shows as 0.
+  const isMissing = value === null || value === undefined;
+
   return (
     <div className={`card ${styles.airCard}`}>
       <h3 className={styles.label}>{label}</h3>
-      <p className={styles.value}>{value}</p>
-      <p className={styles.note}>{note}</p>
+      <p className={styles.value}>{isMissing ? "No data" : value}</p>
+      {!isMissing && <p className={styles.note}>{note}</p>}
     </div>
   );
 }
 
 // Shows the air quality values that the backend sends.
 export default function AirCards({ current }) {
+  const { aqi, category, pm2_5, pm10 } = current ?? {};
+
   return (
     <section>
       <h2>Air quality now</h2>
       <div className={styles.grid}>
-        <AirCard label="AQI" value={current.aqi} note={current.category} />
-        <AirCard label="PM2.5" value={current.pm2_5} note={UNIT} />
-        <AirCard label="PM10" value={current.pm10} note={UNIT} />
+        <AirCard label="AQI" value={aqi} note={category} />
+        <AirCard label="PM2.5" value={pm2_5} note={UNIT} />
+        <AirCard label="PM10" value={pm10} note={UNIT} />
       </div>
     </section>
   );
