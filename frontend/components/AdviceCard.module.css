@@ -1,6 +1,29 @@
+.advice {
+  --level-color: var(--border);
+  border-color: var(--level-color);
+  border-left-width: 8px;
+}
+
+.safe {
+  --level-color: var(--safe);
+}
+
+.careful {
+  --level-color: var(--careful);
+}
+
+.avoid {
+  --level-color: var(--avoid);
+}
+
 .advice .title {
   margin: 0;
   font-size: 1.75rem;
+}
+
+.level {
+  color: var(--level-color);
+  text-transform: uppercase;
 }
 
 .message {
