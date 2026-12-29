@@ -34,3 +34,21 @@
 .hazardous {
   background: #b5546f;
 }
+
+/* The marker is placed inside this box. */
+.scale {
+  position: relative;
+  padding: 8px 0;
+}
+
+/* clamp keeps the whole marker inside the bar, even at 0 or above 500. */
+.marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(0px, calc(var(--position) - 4px), calc(100% - 8px));
+  width: 8px;
+  background: var(--text);
+  border: 2px solid var(--bg);
+  border-radius: 4px;
+}

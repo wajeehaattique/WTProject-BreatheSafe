@@ -36,7 +36,7 @@ export default function AirCards({ current }) {
         <AirCard label="PM2.5" value={toOneDecimal(pm2_5)} note={UNIT} />
         <AirCard label="PM10" value={toOneDecimal(pm10)} note={UNIT} />
       </div>
-      <AqiScale />
+      <AqiScale aqi={aqi} />
     </section>
   );
 }
