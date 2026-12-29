@@ -50,6 +50,9 @@ main {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--accent);
   font-size: 1.25rem;
   font-weight: 700;

@@ -10,7 +10,11 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <header className="site-header">
-          <span className="logo">BreatheSafe</span>
+          <span className="logo">
+            {/* Empty alt: the name is already written next to the icon. */}
+            <img src="/icon.svg" alt="" width="32" height="32" />
+            BreatheSafe
+          </span>
         </header>
         {children}
         <footer className="site-footer">
