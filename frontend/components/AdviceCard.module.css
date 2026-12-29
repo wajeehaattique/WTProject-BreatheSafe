@@ -30,3 +30,8 @@
   margin: 8px 0 0;
   font-size: 1.125rem;
 }
+
+.details {
+  margin: 0 0 8px;
+  color: var(--muted);
+}

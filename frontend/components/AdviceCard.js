@@ -7,12 +7,22 @@ const LEVEL_WORDS = {
   avoid: "Avoid",
 };
 
+// Turns a value like "outdoor_work" into "Outdoor work".
+function toReadableText(value) {
+  const text = value.replaceAll("_", " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 // Shows the answer that the backend sends. It doesn't work out any advice.
-export default function AdviceCard({ data }) {
+export default function AdviceCard({ data, person, activity }) {
   const { level, title, message } = data.advice;
 
   return (
     <section className={`card ${styles.advice} ${styles[level] || ""}`}>
+      <p className={styles.details}>
+        {data.city}, {data.country} · {toReadableText(person)} ·{" "}
+        {toReadableText(activity)}
+      </p>
       <h2 className={styles.title}>
         {LEVEL_WORDS[level] && (
           <span className={styles.level}>{LEVEL_WORDS[level]}: </span>
