@@ -1,0 +1,66 @@
+:root {
+  --bg: #0f0d17;
+  --surface: #1a1726;
+  --border: #342f49;
+  --text: #f3f1fa;
+  --muted: #b3adc8;
+  --accent: #a78bfa;
+
+  /* One colour for each advice level */
+  --safe: #4ade80;
+  --careful: #fb923c;
+  --avoid: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+.site-header,
+.site-footer,
+main {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+main {
+  flex: 1;
+}
+
+.logo {
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.site-footer p {
+  margin: 4px 0;
+}

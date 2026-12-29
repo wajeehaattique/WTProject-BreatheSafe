@@ -1,8 +1,7 @@
 export default function Home() {
   return (
     <main>
-      <h1>BreatheSafe</h1>
-      <p>Is the air safe for you today?</p>
+      <h1>Is the air safe for you today?</h1>
     </main>
   );
 }
