@@ -1,11 +1,12 @@
 import styles from "./AirCards.module.css";
 
-// One small card with a label and a large value.
-function AirCard({ label, value }) {
+// One small card with a label, a large value and a short note under it.
+function AirCard({ label, value, note }) {
   return (
     <div className={`card ${styles.airCard}`}>
       <h3 className={styles.label}>{label}</h3>
       <p className={styles.value}>{value}</p>
+      <p className={styles.note}>{note}</p>
     </div>
   );
 }
@@ -16,10 +17,10 @@ export default function AirCards({ current }) {
     <section>
       <h2>Air quality now</h2>
       <div className={styles.grid}>
-        <AirCard label="AQI" value={current.aqi} />
+        <AirCard label="AQI" value={current.aqi} note={current.category} />
       </div>
       <p className="muted">
-        {current.category}, PM2.5: {current.pm2_5}, PM10: {current.pm10}
+        PM2.5: {current.pm2_5}, PM10: {current.pm10}
       </p>
     </section>
   );

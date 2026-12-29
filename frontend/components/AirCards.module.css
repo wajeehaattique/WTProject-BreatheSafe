@@ -22,3 +22,8 @@
   font-weight: 700;
   line-height: 1.2;
 }
+
+.note {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
