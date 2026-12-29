@@ -11,16 +11,18 @@ export default function Home() {
   // The answer, plus the person and activity it was made for.
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   async function handleSearch({ city, person, activity }) {
     setLoading(true);
     setResult(null);
+    setError("");
 
     try {
       const data = await fetchAir(city, person, activity);
       setResult({ data, person, activity });
     } catch (err) {
-      console.error(err);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -33,11 +35,19 @@ export default function Home() {
 
       <p role="status">{loading && "Checking the air..."}</p>
 
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+
       {result && (
         <>
           <p className="muted">
-            {result.data.city}, {result.data.country} (source:{" "}
-            {result.data.source})
+            {result.data.city}, {result.data.country}{" "}
+            {result.data.source === "sample" && (
+              <span className="badge">Sample data</span>
+            )}
           </p>
           <AdviceCard
             data={result.data}
