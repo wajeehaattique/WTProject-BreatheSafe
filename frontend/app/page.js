@@ -4,6 +4,7 @@ import { useState } from "react";
 import AdviceCard from "@/components/AdviceCard";
 import AirCards from "@/components/AirCards";
 import ForecastChart from "@/components/ForecastChart";
+import LoadingCards from "@/components/LoadingCards";
 import SearchForm from "@/components/SearchForm";
 import { fetchAir } from "@/lib/api";
 import { saveLastCity } from "@/lib/lastCity";
@@ -45,6 +46,7 @@ export default function Home() {
       <SearchForm onSearch={handleSearch} loading={loading} />
 
       <p role="status">{loading && "Checking the air..."}</p>
+      {loading && <LoadingCards />}
 
       {error && (
         <div className="error">

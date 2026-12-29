@@ -183,3 +183,39 @@ main {
   color: var(--careful);
   font-size: 0.875rem;
 }
+
+.loading-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.loading-cards .card {
+  min-height: 120px;
+  margin: 0;
+}
+
+.loading-cards .loading-large {
+  grid-column: 1 / -1;
+  min-height: 180px;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 600px) {
+  .loading-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Some people get dizzy from movement and turn it off on their device. */
+@media (prefers-reduced-motion: reduce) {
+  .loading-cards {
+    animation: none;
+  }
+}
