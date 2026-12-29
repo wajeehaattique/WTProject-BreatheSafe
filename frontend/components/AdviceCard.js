@@ -13,9 +13,12 @@ function toReadableText(value) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+// Used when the backend doesn't send any advice.
+const NO_ADVICE = { title: "Advice is not available right now" };
+
 // Shows the answer that the backend sends. It doesn't work out any advice.
 export default function AdviceCard({ data, person, activity }) {
-  const { level, title, message } = data.advice;
+  const { level, title, message } = data.advice ?? NO_ADVICE;
 
   return (
     <section className={`card ${styles.advice} ${styles[level] || ""}`}>
@@ -29,7 +32,7 @@ export default function AdviceCard({ data, person, activity }) {
         )}
         {title}
       </h2>
-      <p className={styles.message}>{message}</p>
+      {message && <p className={styles.message}>{message}</p>}
       <p className={styles.note}>
         General information only. Ask a doctor about your own health.
       </p>
