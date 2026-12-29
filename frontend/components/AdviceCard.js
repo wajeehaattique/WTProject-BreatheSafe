@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import styles from "./AdviceCard.module.css";
 
 // The word shown for each level, so the answer never depends on colour alone.
@@ -47,6 +50,55 @@ function toReadableText(value) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+const HEALTH_NOTE =
+  "General information only. Ask a doctor about your own health.";
+
+// The backend's message for these people can name their health condition.
+const PRIVATE_PERSONS = ["asthma", "heart"];
+
+// Makes the text to copy. It never includes the person.
+function getCopyText(data, person) {
+  const { level, title, message } = data.advice;
+
+  const lines = [
+    data.source === "sample" && "Sample data, not real",
+    `${data.city}, ${data.country}`,
+    LEVEL_WORDS[level] ? `${LEVEL_WORDS[level]}: ${title}` : title,
+    !PRIVATE_PERSONS.includes(person) && message,
+    HEALTH_NOTE,
+  ];
+
+  // Leave out the empty lines.
+  return lines.filter(Boolean).join("\n");
+}
+
+// Copies the answer and tells the user if it worked.
+function CopyButton({ data, person }) {
+  const [status, setStatus] = useState("");
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(getCopyText(data, person));
+      setStatus(
+        PRIVATE_PERSONS.includes(person)
+          ? "Copied without the health message, to keep it private"
+          : "Copied"
+      );
+    } catch {
+      setStatus("Copying didn't work. Select the text and copy it yourself.");
+    }
+  }
+
+  return (
+    <div className={styles.copy}>
+      <button type="button" onClick={handleCopy}>
+        Copy answer
+      </button>
+      <p role="status">{status}</p>
+    </div>
+  );
+}
+
 // Used when the backend doesn't send any advice.
 const NO_ADVICE = { title: "Advice is not available right now" };
 
@@ -70,9 +122,8 @@ export default function AdviceCard({ data, person, activity }) {
         {title}
       </h2>
       {message && <p className={styles.message}>{message}</p>}
-      <p className={styles.note}>
-        General information only. Ask a doctor about your own health.
-      </p>
+      <p className={styles.note}>{HEALTH_NOTE}</p>
+      {data.advice && <CopyButton data={data} person={person} />}
     </section>
   );
 }
