@@ -1,35 +1,64 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import AdviceCard from "@/components/AdviceCard";
 import AirCards from "@/components/AirCards";
 import ForecastChart from "@/components/ForecastChart";
+import SearchForm from "@/components/SearchForm";
 import { fetchAir } from "@/lib/api";
 
-// Fixed search for now. The search form will replace it.
-const city = "Lahore";
-const person = "adult";
-const activity = "walk";
-
 export default function Home() {
-  const [data, setData] = useState(null);
+  // The answer, plus the person and activity it was made for.
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    fetchAir(city, person, activity).then(setData).catch(console.error);
-  }, []);
+  async function handleSearch({ city, person, activity }) {
+    setLoading(true);
+    setResult(null);
+    setError("");
+
+    try {
+      const data = await fetchAir(city, person, activity);
+      setResult({ data, person, activity });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <main>
       <h1>Is the air safe for you today?</h1>
+      <SearchForm onSearch={handleSearch} loading={loading} />
 
-      {data && (
+      <p role="status">{loading && "Checking the air..."}</p>
+
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+
+      {result && (
         <>
           <p className="muted">
-            {data.city}, {data.country} (source: {data.source})
+            {result.data.city}, {result.data.country}{" "}
+            {result.data.source === "sample" && (
+              <span className="badge">Sample data</span>
+            )}
           </p>
-          <AdviceCard data={data} person={person} activity={activity} />
-          <AirCards current={data.current} />
-          <ForecastChart forecast={data.forecast} bestTime={data.best_time} />
+          <AdviceCard
+            data={result.data}
+            person={result.person}
+            activity={result.activity}
+          />
+          <AirCards current={result.data.current} />
+          <ForecastChart
+            forecast={result.data.forecast}
+            bestTime={result.data.best_time}
+          />
         </>
       )}
     </main>
