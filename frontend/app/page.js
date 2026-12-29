@@ -43,12 +43,9 @@ export default function Home() {
 
       {result && (
         <>
-          <p className="muted">
-            {result.data.city}, {result.data.country}{" "}
-            {result.data.source === "sample" && (
-              <span className="badge">Sample data</span>
-            )}
-          </p>
+          {result.data.source === "sample" && (
+            <span className="badge">Sample data</span>
+          )}
           <AdviceCard
             data={result.data}
             person={result.person}
