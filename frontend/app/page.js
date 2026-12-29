@@ -13,8 +13,13 @@ export default function Home() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // Kept so "Try again" can repeat the same search.
+  const [lastSearch, setLastSearch] = useState(null);
 
-  async function handleSearch({ city, person, activity }) {
+  async function handleSearch(search) {
+    const { city, person, activity } = search;
+
+    setLastSearch(search);
     setLoading(true);
     setResult(null);
     setError("");
@@ -42,9 +47,12 @@ export default function Home() {
       <p role="status">{loading && "Checking the air..."}</p>
 
       {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
+        <div className="error">
+          <p role="alert">{error}</p>
+          <button type="button" onClick={() => handleSearch(lastSearch)}>
+            Try again
+          </button>
+        </div>
       )}
 
       {result && (
