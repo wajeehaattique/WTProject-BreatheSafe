@@ -7,6 +7,40 @@ const LEVEL_WORDS = {
   avoid: "Avoid",
 };
 
+// The lines that draw each icon, on a 24 by 24 grid.
+const LEVEL_ICONS = {
+  // Circle with a tick
+  safe: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M7.5 12.5l3 3 6-6.5" />
+    </>
+  ),
+  // Triangle with an exclamation mark
+  careful: (
+    <>
+      <path d="M12 3L2 21h20L12 3z" />
+      <path d="M12 10v5M12 18v.01" />
+    </>
+  ),
+  // Circle with a cross
+  avoid: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" />
+    </>
+  ),
+};
+
+// aria-hidden: screen readers already get the word next to the icon.
+function LevelIcon({ level }) {
+  return (
+    <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
+      {LEVEL_ICONS[level]}
+    </svg>
+  );
+}
+
 // Turns a value like "outdoor_work" into "Outdoor work".
 function toReadableText(value) {
   const text = value.replaceAll("_", " ");
@@ -28,7 +62,10 @@ export default function AdviceCard({ data, person, activity }) {
       </p>
       <h2 className={styles.title}>
         {LEVEL_WORDS[level] && (
-          <span className={styles.level}>{LEVEL_WORDS[level]}: </span>
+          <span className={styles.level}>
+            <LevelIcon level={level} />
+            {LEVEL_WORDS[level]}:{" "}
+          </span>
         )}
         {title}
       </h2>

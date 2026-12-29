@@ -41,3 +41,16 @@
   color: var(--muted);
   font-size: 0.875rem;
 }
+
+/* The icon grows with the title and takes the colour of the level. */
+.icon {
+  width: 1em;
+  height: 1em;
+  margin-right: 8px;
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
