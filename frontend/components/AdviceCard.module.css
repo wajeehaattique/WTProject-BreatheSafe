@@ -35,3 +35,9 @@
   margin: 0 0 8px;
   color: var(--muted);
 }
+
+.note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}

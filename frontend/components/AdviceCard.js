@@ -30,6 +30,9 @@ export default function AdviceCard({ data, person, activity }) {
         {title}
       </h2>
       <p className={styles.message}>{message}</p>
+      <p className={styles.note}>
+        General information only. Ask a doctor about your own health.
+      </p>
     </section>
   );
 }
