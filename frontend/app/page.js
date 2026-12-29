@@ -31,6 +31,10 @@ export default function Home() {
   return (
     <main>
       <h1>Is the air safe for you today?</h1>
+      <p className="muted">
+        Enter your city, choose who it is for and an activity, then select
+        &quot;Check the air&quot;.
+      </p>
       <SearchForm onSearch={handleSearch} loading={loading} />
 
       <p role="status">{loading && "Checking the air..."}</p>
