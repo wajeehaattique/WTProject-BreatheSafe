@@ -22,8 +22,8 @@ export default function AirCards({ current }) {
       <div className={styles.grid}>
         <AirCard label="AQI" value={current.aqi} note={current.category} />
         <AirCard label="PM2.5" value={current.pm2_5} note={UNIT} />
+        <AirCard label="PM10" value={current.pm10} note={UNIT} />
       </div>
-      <p className="muted">PM10: {current.pm10}</p>
     </section>
   );
 }
