@@ -32,11 +32,11 @@ function Dropdown({ label, name, options }) {
   );
 }
 
-export default function SearchForm({ onSearch }) {
+export default function SearchForm({ onSearch, loading }) {
   function handleSubmit(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    onSearch?.({
+    onSearch({
       city: form.get("city").trim(),
       person: form.get("person"),
       activity: form.get("activity"),
@@ -51,7 +51,7 @@ export default function SearchForm({ onSearch }) {
       </label>
       <Dropdown label="Who is it for?" name="person" options={PERSONS} />
       <Dropdown label="Activity" name="activity" options={ACTIVITIES} />
-      <button type="submit">Check the air</button>
+      <button type="submit" disabled={loading}>Check the air</button>
     </form>
   );
 }
