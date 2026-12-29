@@ -28,6 +28,26 @@
   color: var(--muted);
 }
 
+/* A question that opens to show a short answer. */
+.explain {
+  margin: 12px 0 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* The padding makes the whole row easy to tap on a phone. */
+.explain summary {
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.explain p {
+  margin: 0;
+  padding: 0 20px 16px;
+}
+
 /* On phones, stack the cards so long values and categories stay readable. */
 @media (max-width: 600px) {
   .grid {

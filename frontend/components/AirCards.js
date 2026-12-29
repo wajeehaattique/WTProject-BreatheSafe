@@ -18,6 +18,17 @@ function AirCard({ label, value, note }) {
   );
 }
 
+// A question that people can open to read a short answer.
+// The browser handles opening, closing and the keyboard.
+function Explain({ question, children }) {
+  return (
+    <details className={styles.explain}>
+      <summary>{question}</summary>
+      <p>{children}</p>
+    </details>
+  );
+}
+
 // Rounds a value to one decimal, only for display.
 // "?." skips a missing value, so the card still shows "No data".
 function toOneDecimal(value) {
@@ -37,6 +48,11 @@ export default function AirCards({ current }) {
         <AirCard label="PM10" value={toOneDecimal(pm10)} note={UNIT} />
       </div>
       <AqiScale aqi={aqi} />
+      <Explain question="What is AQI?">
+        AQI means Air Quality Index, a number that shows how clean or polluted
+        the air is. A higher number means more pollution and a higher health
+        risk.
+      </Explain>
     </section>
   );
 }
