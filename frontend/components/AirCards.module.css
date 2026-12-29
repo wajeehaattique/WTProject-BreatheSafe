@@ -43,6 +43,13 @@
   cursor: pointer;
 }
 
+/* The same focus outline as the rest of the website. */
+.explain summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
 .explain p {
   margin: 0;
   padding: 0 20px 16px;

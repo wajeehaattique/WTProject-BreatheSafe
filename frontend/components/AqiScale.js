@@ -62,7 +62,8 @@ export default function AqiScale({ aqi }) {
           />
         )}
       </div>
-      <ul className={styles.labels}>
+      {/* Safari ignores lists without bullets, unless the role is written. */}
+      <ul className={styles.labels} role="list">
         {PARTS.map((part) => (
           <li key={part.name} className={styles.label}>
             <span className={`${styles.dot} ${part.color}`} />

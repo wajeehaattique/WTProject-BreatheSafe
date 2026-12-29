@@ -77,6 +77,9 @@ function CopyButton({ data, person }) {
   const [status, setStatus] = useState("");
 
   async function handleCopy() {
+    // Clear the old message, so screen readers also announce a second copy.
+    setStatus("");
+
     try {
       await navigator.clipboard.writeText(getCopyText(data, person));
       setStatus(
