@@ -1,0 +1,14 @@
+# packages
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# secrets and local settings
+.env
+.env.*
+
+# logs and system files
+*.log
+.DS_Store
