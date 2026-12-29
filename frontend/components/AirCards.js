@@ -17,6 +17,12 @@ function AirCard({ label, value, note }) {
   );
 }
 
+// Rounds a value to one decimal, only for display.
+// "?." skips a missing value, so the card still shows "No data".
+function toOneDecimal(value) {
+  return value?.toFixed(1);
+}
+
 // Shows the air quality values that the backend sends.
 export default function AirCards({ current }) {
   const { aqi, category, pm2_5, pm10 } = current ?? {};
@@ -26,8 +32,8 @@ export default function AirCards({ current }) {
       <h2>Air quality now</h2>
       <div className={styles.grid}>
         <AirCard label="AQI" value={aqi} note={category} />
-        <AirCard label="PM2.5" value={pm2_5} note={UNIT} />
-        <AirCard label="PM10" value={pm10} note={UNIT} />
+        <AirCard label="PM2.5" value={toOneDecimal(pm2_5)} note={UNIT} />
+        <AirCard label="PM10" value={toOneDecimal(pm10)} note={UNIT} />
       </div>
     </section>
   );
