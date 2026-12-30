@@ -69,7 +69,7 @@ People must sign in before they can check the air. This needs a free [Supabase](
 
 1. Make a new project in Supabase.
 2. Open **SQL Editor**, paste everything from [schema.sql](supabase/schema.sql) and run it.
-3. In the Email settings of **Authentication**, turn off **Confirm email**. Supabase's built-in email service only sends to members of your Supabase team, so other people would never get the link. For the same reason, "Forgot your password?" only works for the team until you add your own email service.
+3. In **Authentication > Sign In / Providers**, turn off **Confirm email** and save. Supabase's built-in email service only sends to members of your Supabase team, so other people would never get the link. For the same reason, "Forgot your password?" only works for the team until you add your own email service.
 4. In **Authentication > URL Configuration**, set the Site URL to `http://localhost:3000` and add `http://localhost:3000/**` to the Redirect URLs. After you publish the website, add its address too.
 5. Add these two lines to `frontend/.env.local`, with the values from your Supabase project:
 
