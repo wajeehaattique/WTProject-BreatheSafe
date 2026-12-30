@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <!-- Three wind lines on the purple accent colour -->
-  <rect width="32" height="32" rx="8" fill="#a78bfa" />
-  <g fill="none" stroke="#0f0d17" stroke-width="2.75" stroke-linecap="round">
-    <path d="M6 12h11a3.25 3.25 0 1 0-3.25-3.25" />
-    <path d="M6 17h17a3.25 3.25 0 1 0-3.25-3.25" />
-    <path d="M6 22h9a2.75 2.75 0 1 1-2.75 2.75" />
+  <!-- A sun above two lines of haze -->
+  <rect width="32" height="32" rx="7" fill="#0b4a5a" />
+  <circle cx="16" cy="13" r="6" fill="#ffc531" />
+  <g fill="none" stroke="#ffffff" stroke-width="2.75" stroke-linecap="round">
+    <path d="M5 20c3.500-2.500 7-2.500 11 0s7.500 2.500 11 0" />
+    <path d="M8 26c2.500-1.750 5-1.750 8 0s5.500 1.750 8 0" />
   </g>
 </svg>

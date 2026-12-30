@@ -14,10 +14,10 @@ ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip);
 
 // Chart.js draws on a canvas, which can't read our CSS variables.
 // These match --accent, --muted and --border in globals.css.
-const BEST_COLOR = "#a78bfa";
-const BAR_COLOR = "#6b6484";
-const TEXT_COLOR = "#b3adc8";
-const GRID_COLOR = "#342f49";
+const BEST_COLOR = "#0b5a6d";
+const BAR_COLOR = "#8ba3ad";
+const TEXT_COLOR = "#4a606a";
+const GRID_COLOR = "#dbe5e9";
 
 // Turns "2026-12-29T14:00" into "2 PM". The time is already the city's local
 // time, so we don't use Date, which could change it to the visitor's timezone.
@@ -115,7 +115,7 @@ export default function ForecastChart({ forecast, bestTime }) {
             (AQI {bestTime.aqi})
           </p>
           <p className="muted">
-            Lower bars mean cleaner air. The purple bars are the cleanest time.
+            Lower bars mean cleaner air. The dark bars are the cleanest time.
           </p>
         </>
       ) : (

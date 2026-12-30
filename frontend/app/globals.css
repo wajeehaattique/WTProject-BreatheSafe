@@ -1,15 +1,18 @@
 :root {
-  --bg: #0f0d17;
-  --surface: #1a1726;
-  --border: #342f49;
-  --text: #f3f1fa;
-  --muted: #b3adc8;
-  --accent: #a78bfa;
+  /* Pale sky, deep teal ink and a marigold sun */
+  --bg: #e9f1f4;
+  --surface: #ffffff;
+  --border: #c3d2d9;
+  --text: #10272f;
+  --muted: #4a606a;
+  --accent: #0b5a6d;
+  --accent-dark: #0b3a47;
+  --sun: #ffc531;
 
   /* One colour for each advice level */
-  --safe: #4ade80;
-  --careful: #fb923c;
-  --avoid: #f87171;
+  --safe: #1a7a48;
+  --careful: #ad5106;
+  --avoid: #bf2a2a;
 }
 
 * {
@@ -23,7 +26,6 @@ body {
   flex-direction: column;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.5;
 }
 
@@ -32,40 +34,128 @@ a {
 }
 
 h1,
-h2 {
-  line-height: 1.2;
+h2,
+h3 {
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
-.site-header,
-.site-footer,
+h1,
+h2 {
+  font-stretch: 115%;
+  font-weight: 750;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+}
+
 main {
   width: 100%;
-  max-width: 960px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 32px 20px 56px;
 }
 
-main {
+/* Pages that are mostly text are easier to read when narrow. */
+.text-page {
+  max-width: 720px;
+}
+
+.text-page h2 {
+  margin: 40px 0 8px;
+  font-size: 1.375rem;
+}
+
+.page {
   flex: 1;
+  outline: none;
 }
 
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--accent);
-  font-size: 1.25rem;
-  font-weight: 700;
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 20;
+  padding: 10px 16px;
+  background: var(--surface);
 }
 
 .site-footer {
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.875rem;
+  background: var(--accent-dark);
+  color: #cfe0e6;
+  font-size: 0.9375rem;
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  justify-content: space-between;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 20px;
 }
 
 .site-footer p {
   margin: 4px 0;
+}
+
+.site-footer a {
+  color: #ffffff;
+}
+
+.site-footer nav {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 8px 32px;
+  align-content: start;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--sun);
+}
+
+.button {
+  display: inline-block;
+  min-height: 48px;
+  padding: 11px 22px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--accent-dark);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.button-plain {
+  background: transparent;
+  color: var(--accent);
+}
+
+.button-plain:hover {
+  background: var(--surface);
 }
 
 .card {
@@ -118,7 +208,7 @@ main {
 .search-form button {
   background: var(--accent);
   color: var(--bg);
-  font-weight: 600;
+  font-weight: 650;
   cursor: pointer;
 }
 
