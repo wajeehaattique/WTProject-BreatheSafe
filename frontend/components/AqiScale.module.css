@@ -1,0 +1,86 @@
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.part {
+  flex: 1;
+}
+
+/* The same colour order as the official US AQI, softened for the dark page. */
+.good {
+  background: var(--safe);
+}
+
+.moderate {
+  background: #facc15;
+}
+
+.sensitive {
+  background: var(--careful);
+}
+
+.unhealthy {
+  background: var(--avoid);
+}
+
+.veryUnhealthy {
+  background: #c084fc;
+}
+
+.hazardous {
+  background: #b5546f;
+}
+
+/* The marker is placed inside this box. */
+.scale {
+  position: relative;
+  padding: 8px 0;
+}
+
+/* clamp keeps the whole marker inside the bar, even at 0 or above 500. */
+.marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(0px, calc(var(--position) - 4px), calc(100% - 8px));
+  width: 8px;
+  background: var(--text);
+  border: 2px solid var(--bg);
+  border-radius: 4px;
+}
+
+/* The name and range of each part, as text under the bar. */
+.labels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.label {
+  display: flex;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+/* A small dot in the same colour as the part of the bar. */
+.dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 50%;
+}
+
+/* On phones, show one label on each line so the text stays readable. */
+@media (max-width: 600px) {
+  .labels {
+    grid-template-columns: 1fr;
+  }
+}
