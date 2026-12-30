@@ -77,5 +77,3 @@ For the backend tests and files, see the [backend README](backend/README.md).
 
 - [Main idea](docs/MAIN_IDEA.md)
 - [Project rules](docs/RULES.md)
-
-This project was previously called SubSentix.
