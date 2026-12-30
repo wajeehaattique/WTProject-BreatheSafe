@@ -10,11 +10,11 @@ BreatheSafe is our Web Technologies project. You choose a city, who it is for an
 |---|---|
 | Search and choices, base project | Wajeeha |
 | Answer and air quality cards | Kainat |
-| 24-hour forecast and backend | Hussain |
+| 24-hour forecast, backend, home page and accounts | Hussain |
 
 ## Technology
 
-Next.js and Chart.js for the frontend. Python, Flask and the Open-Meteo API for the backend.
+Next.js and Chart.js for the frontend. Python, Flask and the Open-Meteo API for the backend. Supabase for accounts.
 
 ## Run the website
 
@@ -63,12 +63,40 @@ Never commit `.env.local`. Git already ignores it.
 
 After the first time, you only need `.venv\Scripts\python app.py` in `backend` and `npm run dev` in `frontend`.
 
+### Connect the accounts
+
+People must sign in before they can check the air. This needs a free [Supabase](https://supabase.com/) project. Until it is connected, these pages say "Accounts are not connected yet". While you run `npm run dev`, you can still open them with **Preview this page**.
+
+1. Make a new project in Supabase.
+2. Open **SQL Editor**, paste everything from [schema.sql](supabase/schema.sql) and run it.
+3. In the Email settings of **Authentication**, turn off **Confirm email**. Supabase's built-in email service only sends to members of your Supabase team, so other people would never get the link. For the same reason, "Forgot your password?" only works for the team until you add your own email service.
+4. In **Authentication > URL Configuration**, set the Site URL to `http://localhost:3000` and add `http://localhost:3000/**` to the Redirect URLs. After you publish the website, add its address too.
+5. Add these two lines to `frontend/.env.local`, with the values from your Supabase project:
+
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key
+   ```
+
+   Use the **publishable** key. Never use the secret or `service_role` key here, because everyone can see the values in a website.
+
+6. Stop the website and run `npm run dev` again. Then sign up.
+
+### Make an admin
+
+The admin page shows who signed up and when they last signed in.
+
+1. Sign up on the website.
+2. In the Supabase SQL Editor, run [make_admin.sql](supabase/make_admin.sql) with your own email. Don't save your email in the file.
+3. Reload the website. **Admin** is now in the menu.
+
 ### If something goes wrong
 
 | Problem | What to do |
 |---|---|
 | "Python was not found" | Install Python, then open a new terminal. |
 | "Something went wrong. Please try again." | Check that the backend is still running. |
+| "Accounts are not connected yet" | Check the two Supabase lines in `frontend/.env.local`, then restart `npm run dev`. |
 | Only Lahore works | Check `frontend/.env.local`, then restart `npm run dev`. |
 
 For the backend tests and files, see the [backend README](backend/README.md).
