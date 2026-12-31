@@ -25,6 +25,7 @@ Change only your own files. If you need a change in someone else's, ask on their
 - The backend does all calculations and advice. The frontend only displays the result.
 - For air quality, the frontend calls only our own `/api/air` and `/api/cities`, never Open-Meteo directly.
 - Accounts use Supabase. The rules in `supabase/schema.sql` protect user data, not the page that shows it.
+- People must sign in before they can check the air. Change this only if all three of us agree.
 - Never save who a person checks the air for. It can show a health condition.
 - Always show a message for loading, errors and "city not found".
 - Never show made-up data as real. Mock data must have a "Sample data" badge.
@@ -103,4 +104,4 @@ Errors: `{ "error": { "code": "city_not_found", "message": "We couldn't find tha
 - Move your card when you start and when you finish.
 - One card in Doing per person.
 - Ask questions on the card, not in private chats.
-- Stop adding features at midday on 30 December.
+- Stop adding features at midday on 30 December. We all agreed to one exception: the home page, accounts and admin page (pull request 9).
