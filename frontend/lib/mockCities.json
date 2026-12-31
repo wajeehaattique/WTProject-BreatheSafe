@@ -1,0 +1,11 @@
+{
+  "source": "sample",
+  "cities": [
+    { "name": "Lahore", "aqi": 209, "category": "Very unhealthy" },
+    { "name": "Multan", "aqi": 176, "category": "Unhealthy" },
+    { "name": "Peshawar", "aqi": 158, "category": "Unhealthy" },
+    { "name": "Islamabad", "aqi": 132, "category": "Unhealthy for sensitive groups" },
+    { "name": "Karachi", "aqi": 74, "category": "Moderate" },
+    { "name": "Quetta", "aqi": 46, "category": "Good" }
+  ]
+}

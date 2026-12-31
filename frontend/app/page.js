@@ -1,95 +1,133 @@
-"use client";
+import Link from "next/link";
+import AqiScale from "@/components/AqiScale";
+import CityBars from "@/components/CityBars";
+import SkylineWindow from "@/components/SkylineWindow";
+import styles from "./home.module.css";
 
-import { useEffect, useRef, useState } from "react";
-import AdviceCard from "@/components/AdviceCard";
-import AirCards from "@/components/AirCards";
-import ForecastChart from "@/components/ForecastChart";
-import LoadingCards from "@/components/LoadingCards";
-import SearchForm from "@/components/SearchForm";
-import { fetchAir } from "@/lib/api";
-import { saveLastCity } from "@/lib/lastCity";
+// The same answers that backend/advice.py gives for an AQI of 170.
+const SAME_AIR = [
+  { who: "Adult", what: "Walk", level: "Be careful", tip: "Keep it short and easy." },
+  { who: "Child", what: "Go to school", level: "Be careful", tip: "Keep the trip short." },
+  { who: "Person with asthma", what: "Exercise", level: "Avoid", tip: "Exercise indoors." },
+];
 
-export default function Home() {
-  // The answer, plus the person and activity it was made for.
-  const [result, setResult] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  // Kept so "Try again" can repeat the same search.
-  const [lastSearch, setLastSearch] = useState(null);
+const QUESTIONS = [
+  {
+    question: "Where do the numbers come from?",
+    answer:
+      "From Open-Meteo, a free weather and air quality service. Its numbers come from a computer model of the air, not from a sensor on your street, so your own street can be cleaner or dirtier.",
+  },
+  {
+    question: "Who writes the advice?",
+    answer:
+      "It follows two guides from the US Environmental Protection Agency. We put their advice into three simple answers: Safe, Be careful and Avoid.",
+  },
+  {
+    question: "Why do I need an account?",
+    answer:
+      "So we know how many people use BreatheSafe. We save your name, email and sign-in times. We don't save who you check the air for.",
+  },
+  {
+    question: "Can this replace my doctor?",
+    answer:
+      "No. It is general information. If you feel unwell, or have a health condition, talk to a doctor.",
+  },
+];
 
-  // Points to the result or the error, whichever is on the page.
-  const outcome = useRef(null);
-
-  // Take the user to the outcome when a search finishes.
-  useEffect(() => {
-    if (result || error) {
-      outcome.current.focus({ preventScroll: true });
-      outcome.current.scrollIntoView();
-    }
-  }, [result, error]);
-
-  async function handleSearch(search) {
-    const { city, person, activity } = search;
-
-    setLastSearch(search);
-    setLoading(true);
-    setResult(null);
-    setError("");
-
-    try {
-      const data = await fetchAir(city, person, activity);
-      setResult({ data, person, activity });
-      saveLastCity(city);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
+export default function HomePage() {
   return (
     <main>
-      <h1>Is the air safe for you today?</h1>
-      <p className="muted">
-        Enter your city, choose who it is for and an activity, then select
-        &quot;Check the air&quot;.
-      </p>
-      <SearchForm onSearch={handleSearch} loading={loading} />
-
-      <p role="status">{loading && "Checking the air..."}</p>
-      {loading && <LoadingCards />}
-
-      {error && (
-        <div className="error" ref={outcome} tabIndex={-1}>
-          <p role="alert">{error}</p>
-          <button type="button" onClick={() => handleSearch(lastSearch)}>
-            Try again
-          </button>
+      <section className={styles.hero}>
+        <div>
+          <h1>Look at the air before you go out.</h1>
+          <p className={styles.lead}>
+            Choose your city, who is going and what you plan to do. BreatheSafe
+            tells you if it&apos;s safe, and the cleanest time to go.
+          </p>
+          <p className={styles.actions}>
+            <Link href="/check" className="button">
+              Check the air
+            </Link>
+            <Link href="/learn" className="button button-plain">
+              What is AQI?
+            </Link>
+          </p>
         </div>
-      )}
+        <SkylineWindow />
+      </section>
 
-      {result && (
-        <section
-          className="result"
-          ref={outcome}
-          tabIndex={-1}
-          aria-label="Result"
-        >
-          {result.data.source === "sample" && (
-            <span className="badge">Sample data</span>
-          )}
-          <AdviceCard
-            data={result.data}
-            person={result.person}
-            activity={result.activity}
-          />
-          <AirCards current={result.data.current} />
-          <ForecastChart
-            forecast={result.data.forecast}
-            bestTime={result.data.best_time}
-          />
-        </section>
-      )}
+      <section className={styles.section}>
+        <h2>Six cities, right now</h2>
+        <p className="muted">
+          A longer bar means more polluted air. The worst city is first.
+        </p>
+        <CityBars />
+      </section>
+
+      <section className={styles.section}>
+        <h2>The same air is not the same for everyone</h2>
+        <p>
+          At an AQI of 170, one person can go for a short walk while another
+          should stay in. That is why we ask who is going.
+        </p>
+        <ul className={styles.people} role="list">
+          {SAME_AIR.map(({ who, what, level, tip }) => (
+            <li key={who} data-level={level}>
+              <p className={styles.who}>{who}</p>
+              <p className="muted">{what}</p>
+              <p className={styles.level}>{level}</p>
+              <p>{tip}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={styles.section}>
+        <h2>How it works</h2>
+        <ol className={styles.steps}>
+          <li>
+            <h3>Tell us your plan</h3>
+            <p>Your city, who is going, and the activity.</p>
+          </li>
+          <li>
+            <h3>We read the live air</h3>
+            <p>The AQI, PM2.5 and PM10, and the next 24 hours.</p>
+          </li>
+          <li>
+            <h3>You get one clear answer</h3>
+            <p>Safe, Be careful or Avoid, with the cleanest two hours.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Read the AQI in seconds</h2>
+        <p className="muted">
+          The Air Quality Index starts at 0. Lower is cleaner.
+        </p>
+        <AqiScale />
+        <p>
+          <Link href="/learn">See what to do at each level</Link>
+        </p>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Questions people ask</h2>
+        {QUESTIONS.map(({ question, answer }) => (
+          <details key={question} className={styles.question}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </section>
+
+      <section className={styles.last}>
+        <h2>Going out today?</h2>
+        <p>Make a free account and check first.</p>
+        <Link href="/signup" className={`button ${styles.sun}`}>
+          Create your account
+        </Link>
+      </section>
     </main>
   );
 }

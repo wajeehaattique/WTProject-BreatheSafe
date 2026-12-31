@@ -20,7 +20,7 @@
 }
 
 .sensitive {
-  background: var(--careful);
+  background: #e8831d;
 }
 
 .unhealthy {

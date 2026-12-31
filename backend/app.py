@@ -1,12 +1,18 @@
-"""BreatheSafe backend. One endpoint: GET /api/air?city=&person=&activity="""
+"""BreatheSafe backend.
+
+GET /api/air?city=&person=&activity=   the answer for one city and person
+GET /api/cities                        the AQI now in six cities, for the home page
+"""
 
 from flask import Flask, jsonify, request
 
 from advice import ACTIVITIES, PERSONS, get_advice, get_category
+from cities import get_cities
 from forecast import build_forecast, find_best_time
 from open_meteo import OpenMeteoError, find_city, get_air_quality
 
 MAX_CITY_LENGTH = 100
+NO_DATA_MESSAGE = "Air quality data is not available right now. Please try again later."
 
 app = Flask(__name__)
 app.json.sort_keys = False
@@ -44,11 +50,7 @@ def air():
         forecast = build_forecast(data["hourly"])
     except (OpenMeteoError, KeyError) as problem:
         app.logger.error("Open-Meteo problem: %r", problem)
-        return error(
-            502,
-            "air_data_unavailable",
-            "Air quality data is not available right now. Please try again later.",
-        )
+        return error(502, "air_data_unavailable", NO_DATA_MESSAGE)
 
     return jsonify(
         {
@@ -67,6 +69,15 @@ def air():
             "forecast": forecast,
         }
     )
+
+
+@app.get("/api/cities")
+def cities():
+    try:
+        return jsonify({"source": "open-meteo", "cities": get_cities()})
+    except (OpenMeteoError, KeyError, TypeError) as problem:
+        app.logger.error("Open-Meteo problem: %r", problem)
+        return error(502, "air_data_unavailable", NO_DATA_MESSAGE)
 
 
 if __name__ == "__main__":

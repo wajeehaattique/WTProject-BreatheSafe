@@ -44,3 +44,16 @@ def get_air_quality(latitude, longitude):
             "timezone": "auto",
         },
     )
+
+
+def get_current_air(latitudes, longitudes):
+    """Returns a list with the current AQI for several places at once."""
+    return _get_json(
+        AIR_QUALITY_URL,
+        {
+            "latitude": ",".join(str(value) for value in latitudes),
+            "longitude": ",".join(str(value) for value in longitudes),
+            "current": "us_aqi",
+            "timezone": "auto",
+        },
+    )

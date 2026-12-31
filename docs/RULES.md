@@ -4,9 +4,9 @@ BreatheSafe tells a person whether the air is safe for **them** and for **what t
 
 ## 1. Scope
 
-**We build:** city search, person and activity choice, a clear answer (Safe / Be careful / Avoid), air quality cards, and a 24-hour chart with the best time.
+**We build:** city search, person and activity choice, a clear answer (Safe / Be careful / Avoid), air quality cards, and a 24-hour chart with the best time. Also a home page, an air quality guide, about and privacy pages, accounts, and an admin page that lists the users.
 
-**We don't build:** login, database, maps, machine learning or extra pages.
+**We don't build:** maps, machine learning or other extra pages.
 
 ## 2. Who owns what
 
@@ -15,6 +15,7 @@ BreatheSafe tells a person whether the air is safe for **them** and for **what t
 | 1. Search and choices | Wajeeha | `frontend/components/SearchForm.js`, plus the base project (`app/`, `lib/`) |
 | 2. Answer and air quality cards | Kainat | `frontend/components/AdviceCard.js`, `frontend/components/AirCards.js` |
 | 3. 24-hour forecast and backend | Hussain (backend) | `frontend/components/ForecastChart.js`, `backend/` |
+| 4. Home page, accounts and admin | Hussain | `frontend/app/` pages, `frontend/components/` files for them, `supabase/` |
 
 Change only your own files. If you need a change in someone else's, ask on their Trello card.
 
@@ -22,7 +23,9 @@ Change only your own files. If you need a change in someone else's, ask on their
 
 - Frontend: JavaScript, Next.js and Chart.js. Backend: Python and Flask.
 - The backend does all calculations and advice. The frontend only displays the result.
-- The frontend calls only our own `/api/air`, never Open-Meteo directly.
+- For air quality, the frontend calls only our own `/api/air` and `/api/cities`, never Open-Meteo directly.
+- Accounts use Supabase. The rules in `supabase/schema.sql` protect user data, not the page that shows it.
+- Never save who a person checks the air for. It can show a health condition.
 - Always show a message for loading, errors and "city not found".
 - Never show made-up data as real. Mock data must have a "Sample data" badge.
 
@@ -55,6 +58,15 @@ Change only your own files. If you need a change in someone else's, ask on their
 - `forecast` has the next 24 hours. Times are the city's local time.
 - `best_time` is the cleanest two hours in the forecast. If its `level` is `avoid`, say "Cleanest time, but still not safe".
 
+`GET /api/cities` gives the air right now in six cities, worst first. The home page uses it.
+
+```json
+{
+  "source": "open-meteo",
+  "cities": [ { "name": "Lahore", "aqi": 164, "category": "Unhealthy" } ]
+}
+```
+
 Errors: `{ "error": { "code": "city_not_found", "message": "We couldn't find that city." } }` with status 404. Use 400 for missing or wrong input and 502 if Open-Meteo fails.
 
 ## 5. Health advice rules
@@ -78,7 +90,7 @@ Errors: `{ "error": { "code": "city_not_found", "message": "We couldn't find tha
 - Run `git pull` on `main` before starting.
 - Commit messages: `feat(frontend): add search form`.
 - Wajeeha merges frontend PRs. Hussain merges backend PRs.
-- Never commit `node_modules`, `.env` files or passwords.
+- Never commit `node_modules`, `.env` files, passwords or the Supabase secret key.
 
 ## 7. Using Claude
 
